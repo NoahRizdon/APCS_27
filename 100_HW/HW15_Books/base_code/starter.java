@@ -32,8 +32,38 @@ class starter {
 			System.out.println();
 
 			// Your code goes here.
-
-			System.out.println("----------");
+	if(choice.equals("file") || choice.equals("1")){
+		System.out.println("The current text file is: " + textFile);
+	}
+	else if(choice.equals("print") || choice.equals("2")){
+	printsArray(arr);
+	}
+	else if(choice.equals("printBack") || choice.equals("3")){
+	printsArrayBack(arr);
+	}
+	else if(choice.equals("printNum") || choice.equals("4")){
+	System.out.println("How many words would you like to print?");
+	int num = Integer.parseInt(sc.nextLine());
+	printsNumber(arr, num);
+	}
+	else if(choice.equals("change") || choice.equals("5")){
+	System.out.println("Please enter the new file name: (Ex: test.txt)");
+	textFile = sc.nextLine();
+	arr = fillArray(textFile);
+	System.out.println("The text file is now: " + textFile);
+	}
+	else if(choice.equals("check") || choice.equals("6")){
+	System.out.println("What word would you like to check for?");
+	String check = sc.nextLine();
+	System.out.println("\"" + check + "\" shows up " + checksArray(arr, check) + " times.");
+	}
+	else if(choice.equals("common") || choice.equals("7")){
+	System.out.println("The most common word is: " + mostCommon(arr));
+	}
+	else{
+	System.out.println("That is not a valid choice. Try again.");
+	}	
+	System.out.println("----------");
 		}
 	}
 
@@ -42,7 +72,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i=0; i<arr.length; i++){
+			System.out.println(arr[i]);
+		}
 	}
 
 
@@ -50,17 +82,25 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i=arr.length-1; i!=-1; i--){
+			System.out.println(arr[i]);
+		}
 	}
 
 
-	/* ---------------------------------------------------------------------------------------
+/* ---------------------------------------------------------------------------------------
 		The printsNumber method prints "num" words out of the entire given array.
 		If the number is larger than the number of words in the array, it tells the user too large and to try again.
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num > arr.length){
+			System.out.println("That number is too large. Try again.");
+			return;
+		}
+		for(int i=0; i<num; i++){
+			System.out.println(arr[i]);
+		}
 	}
 
 
@@ -70,8 +110,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int count = 0;
+		for(int i=0; i<arr.length; i++){
+			if(arr[i].equals(check)){
+				count++;
+			}
+		}
+		return count;
 	}
 
 
@@ -82,8 +127,16 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		String common = "";
+		int highest = 0;
+		for(int i=0; i<arr.length; i++){
+			int count = checksArray(arr, arr[i]);
+			if(count > highest){
+				highest = count;
+				common = arr[i];
+			}
+		}
+		return common;
 	}
 
 
