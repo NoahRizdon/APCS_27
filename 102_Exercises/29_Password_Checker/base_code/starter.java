@@ -29,7 +29,68 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+int levelOneCt = 0;
+    int levelTwoCt = 0;
+    int levelThreeCt = 0;
+    for(int ct = 0;ct<passwords.length;ct++){
+        int levelOne = 0;
+       int levelTwo = 0;
+       int levelThree = 0;
+       if(passwords[ct].length()>=8){
+        levelOne = 1;
+        levelOneCt++;
+       }
+       
+		if(passwords[ct].contains("!")){
+        levelTwo = 1;
+        levelTwoCt++;
+        }
+       else if(passwords[ct].contains("@")){
+        levelTwo = 1;
+        levelTwoCt++;
+        }
+        else if(passwords[ct].contains("#")){
+         levelTwo = 1;
+         levelTwoCt++;  
 
-		
+        }
+       else if(passwords[ct].contains("$")){
+          levelTwo = 1;
+          levelTwoCt++; 
+
+        }
+       else if(passwords[ct].contains("%")){
+           levelTwo = 1; 
+           levelTwoCt++;
+
+        }
+         else if(passwords[ct].contains("^")){
+          levelTwo = 1;  
+          levelTwoCt++;
+
+        }
+        else if(passwords[ct].contains("&")){
+           levelTwo = 1; 
+           levelTwoCt++;
+
+        }
+        else if(passwords[ct].contains("*")){
+           levelTwo = 1; 
+           levelTwoCt++;
+        
+        }
+    if(levelOne == 1 && levelTwo == 1){
+        levelOneCt--;
+        levelTwoCt--;
+        levelThreeCt++;
+    }
+    if(ct == passwords.length-1){
+    System.out.println("Level One's: " + levelOneCt);
+    System.out.println("Level Two's: " + levelTwoCt);
+    System.out.println("Level Threes's: " + levelThreeCt);
+    System.out.println("No Level: " + (passwords.length-levelOneCt-levelTwoCt-levelThreeCt));
+    }
 	}
+   
+    }
 }
